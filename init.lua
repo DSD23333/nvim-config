@@ -1,10 +1,9 @@
--- init.lua
 
--- 加载核心设置
-require("core.options")   -- 基础设置（行号、缩进等）
-require("core.keymaps")   -- 快捷键
+-- core
+require("core.options")
+require("core.keymaps")
 
--- 加载所有插件配置（每个插件一个文件）
+-- plugins
 require("plugins.bufferline")
 require("plugins.cmp")
 require("plugins.lsp")

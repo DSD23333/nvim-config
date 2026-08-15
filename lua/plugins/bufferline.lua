@@ -14,7 +14,7 @@ require("bufferline").setup {
     }
 }
 
--- 优雅关闭当前 buffer 的函数
+-- 关闭当前 buffer 的函数
 local function close_current_buffer()
   local current_buf = vim.api.nvim_get_current_buf()
   -- 获取除 NvimTree 等特殊的列之外的其他 buffer
@@ -22,5 +22,5 @@ local function close_current_buffer()
   vim.cmd('bdelete ' .. current_buf)
 end
 
--- 绑定键位，比如 <leader>c
+-- 绑定键位
 vim.keymap.set('n', 'Q', close_current_buffer, { desc = 'Close Current Buffer' })
