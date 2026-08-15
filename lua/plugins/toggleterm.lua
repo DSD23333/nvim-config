@@ -3,7 +3,7 @@ local toggleterm = require("toggleterm")
 
 toggleterm.setup({
     -- 快捷键
-    open_mapping = [[<c-\>]],
+    open_mapping = [[<M-m>]],
     
     -- 打开后进入插入模式
     start_in_insert = true,
