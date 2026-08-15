@@ -13,4 +13,5 @@ require("plugins.nvim-treesitter")
 require("plugins.telescope")
 require("plugins.tokyonight")
 require("plugins.gitsigns")
+require("plugins.toggleterm")
 
