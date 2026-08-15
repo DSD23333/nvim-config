@@ -1,11 +1,41 @@
--- 1. 获取 cmp 补全能力（如果使用了 nvim-cmp）
+-- 配置错误/警告的显示方式
+vim.diagnostic.config({
+  -- 当前行显示虚拟文本（代码行尾显示错误信息）
+  virtual_text = {
+    source = true,           -- 显示错误来源（如 clangd）
+    prefix = "●",            -- 前缀符号
+  },
+  -- 侧边栏显示错误符号
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "✘",
+      [vim.diagnostic.severity.WARN] = "▲",
+      [vim.diagnostic.severity.INFO] = "●",
+      [vim.diagnostic.severity.HINT] = "◆",
+    },
+  },
+  -- 浮窗显示（光标悬停或执行命令时显示详细信息）
+  float = {
+    source = true,
+    border = "rounded",      -- 圆角边框
+  },
+  -- 插入模式不更新诊断（省资源）
+  update_in_insert = false,
+  -- 按严重程度排序
+  severity_sort = true,
+})
+
+-- 确保侧边栏显示诊断图标
+vim.opt.signcolumn = "yes"
+
+-- ========== 2. 获取 cmp 补全能力 ==========
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 local ok, cmp_nvim_lsp = pcall(require, "cmp_nvim_lsp")
 if ok then
   capabilities = cmp_nvim_lsp.default_capabilities()
 end
 
--- 2. 配置 clangd (使用新的 vim.lsp.config API)
+-- ========== 3. 配置 clangd ==========
 vim.lsp.config("clangd", {
   cmd = {
     "clangd",
@@ -23,20 +53,30 @@ vim.lsp.config("clangd", {
   },
 })
 
--- 3. 启用 clangd
+-- ========== 4. 启用 clangd ==========
 vim.lsp.enable("clangd")
 
--- 4. 按键绑定 (维持不变)
+-- ========== 5. LSP 按键绑定 ==========
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("UserLspConfig", {}),
   callback = function(ev)
     local opts = { buffer = ev.buf }
+    
+    -- LSP 跳转相关
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
     vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
     vim.keymap.set({ "n", "v" }, "<space>ca", vim.lsp.buf.code_action, opts)
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+    
+    -- ========== 诊断导航快捷键（新增） ==========
+    -- 跳到上一个/下一个错误/警告
+    vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+    vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+    
+    -- 显示当前行的诊断信息（浮窗）
+    vim.keymap.set("n", "<space>e", vim.diagnostic.open_float, opts)
   end,
 })
