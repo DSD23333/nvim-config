@@ -40,7 +40,7 @@ keymap.set("n","K","10k")
 keymap.set("n","q","F")
 
 -- nvim-tree open
-keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")
+keymap.set("n", "<leader>w", ":NvimTreeToggle<CR>")
 
 -- 显示文件的绝对路径
 vim.api.nvim_set_keymap('n', '<leader>fp',

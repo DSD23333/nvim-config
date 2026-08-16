@@ -13,8 +13,6 @@ toggleterm.setup({
     
     -- 浮动窗口详细配置
     float_opts = {
-        -- 大小：宽 90%，高 85%
-        --
         width = math.floor(vim.o.columns * 0.8),
         height = math.floor(vim.o.lines * 0.8),
 
