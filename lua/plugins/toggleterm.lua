@@ -13,8 +13,8 @@ toggleterm.setup({
     
     -- 浮动窗口详细配置
     float_opts = {
-        width = math.floor(vim.o.columns * 0.8),
-        height = math.floor(vim.o.lines * 0.8),
+        width = math.floor(vim.o.columns * 0.9),
+        height = math.floor(vim.o.lines * 0.9),
 
         -- 边框样式：single, double, rounded, solid, shadow, curved
         border = 'curved',
