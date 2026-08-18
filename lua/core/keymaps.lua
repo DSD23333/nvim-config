@@ -5,6 +5,7 @@ local keymap = vim.keymap
 -- ---------- 插入模式 ---------- ---
 keymap.set("i", "jk", "<ESC>")
 keymap.set("i", "jj", "<ESC>")
+keymap.set("i", "kk", "<ESC>")
 
 -- ---------- 视觉模式 ---------- ---
 -- 单行或多行移动
@@ -45,4 +46,9 @@ keymap.set("n", "<leader>w", ":NvimTreeToggle<CR>")
 -- 显示文件的绝对路径
 vim.api.nvim_set_keymap('n', '<leader>fp',
     ':echo "📁 " . expand("%:p")<CR>', { noremap = true, silent = true })
+
+-- o: 使用 o/O 时自动插入注释符号
+vim.opt.formatoptions = vim.opt.formatoptions - {"o"}
+
+vim.keymap.set("n", "<leader>rs", ":source ~/.config/nvim/init.lua<CR>")
 
