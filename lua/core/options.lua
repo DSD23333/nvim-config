@@ -33,3 +33,22 @@ opt.smartcase = true
 -- 外观
 opt.termguicolors = true
 opt.signcolumn = "yes"
+
+
+-- 开启 autoread，这是基础
+vim.opt.autoread = true
+
+-- 设置一个 autocmd，在关键事件发生时检查文件是否被外部修改
+vim.api.nvim_create_augroup("AutoReloadOnGitChange", { clear = true })
+vim.api.nvim_create_autocmd(
+  { "FocusGained", "TermLeave", "BufEnter", "WinEnter" },
+  {
+    pattern = "*",
+    callback = function()
+        -- 使用 pcall 避免因某些特殊 buffer 报错，比如无文件名的 buffer
+        pcall(vim.cmd, "checktime")
+    end,
+    group = "AutoReloadOnGitChange",
+    desc = "Check if any file was changed outside Neovim",
+  }
+)
