@@ -35,10 +35,10 @@ opt.termguicolors = true
 opt.signcolumn = "yes"
 
 
--- 开启 autoread，这是基础
-vim.opt.autoread = true
 
+-- git chackout and the file in buff will refresh
 -- 设置一个 autocmd，在关键事件发生时检查文件是否被外部修改
+vim.opt.autoread = true
 vim.api.nvim_create_augroup("AutoReloadOnGitChange", { clear = true })
 vim.api.nvim_create_autocmd(
   { "FocusGained", "TermLeave", "BufEnter", "WinEnter" },
