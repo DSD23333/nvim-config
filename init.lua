@@ -18,3 +18,5 @@ require("plugins.lsp")
 require("plugins.telescope")
 require("plugins.toggleterm")
 require("plugins.ibl")
+
+require("plugins.dap")
