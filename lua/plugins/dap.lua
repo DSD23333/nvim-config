@@ -54,36 +54,51 @@ dap.listeners.before.event_exited["dapui_config"] = function()
   dapui.close()
 end
 
--- GDB adapter
-dap.adapters.gdb = {
-  type = "executable",
-  command = "gdb",
-  args = { "-i", "mi" }
+-- codelldb ✔️修正后
+dap.adapters.codelldb = {
+  type = "server",
+  port = "${port}",
+  executable = {
+    command = "/home/dsd/software/codelldb/extension/adapter/codelldb",
+    args = { "--port", "${port}" },
+  }
 }
 
 -- C/C++ config
 dap.configurations.c = {
   {
-    name = "Launch (gdb)",
-    type = "gdb",
+    name = "Launch C",
+    type = "codelldb",
     request = "launch",
     program = function()
       return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
     end,
     cwd = "${workspaceFolder}",
-    stopAtBeginningOfMainSubprogram = true,
+    stopOnEntry = false,
   },
 }
 dap.configurations.cpp = dap.configurations.c
 
--- keymaps
-vim.keymap.set("n", "<F5>", function() dap.continue() end, {desc = "DAP continue"})
-vim.keymap.set("n", "<F10>", function() dap.step_over() end, {desc = "DAP step over"})
-vim.keymap.set("n", "<F11>", function() dap.step_into() end, {desc = "DAP step into"})
-vim.keymap.set("n", "<F12>", function() dap.step_out() end, {desc = "DAP step out"})
-vim.keymap.set("n", "<Leader>b", function() dap.toggle_breakpoint() end, {desc = "toggle breakpoint"})
-vim.keymap.set("n", "<Leader>B", function() dap.set_breakpoint(vim.fn.input("Breakpoint condition: ")) end)
-vim.keymap.set("n", "<Leader>lp", function() dap.set_breakpoint(nil, nil, vim.fn.input('Log point message: ')) end)
-vim.keymap.set("n", "<Leader>dr", function() dap.repl.open() end)
-vim.keymap.set("n", "<Leader>dl", function() dap.run_last() end)
-vim.keymap.set("n", "<Leader>du", function() dapui.toggle() end, {desc = "toggle dap‑ui"})
+
+-- 执行控制
+vim.keymap.set("n", "<leader>dc", function() dap.continue() end, { desc = "DAP: continue 继续运行" })
+vim.keymap.set("n", "<leader>dov", function() dap.step_over() end, { desc = "DAP: step over 单步跳过" })
+vim.keymap.set("n", "<leader>di", function() dap.step_into() end, { desc = "DAP: step into 单步进入" })
+vim.keymap.set("n", "<leader>dot", function() dap.step_out() end, { desc = "DAP: step out 跳出函数" })
+vim.keymap.set("n", "<leader>dp", function() dap.pause() end, { desc = "DAP: pause 暂停运行程序" })
+
+-- 会话控制
+vim.keymap.set("n", "<leader>dt", function() dap.terminate() end, { desc = "DAP: terminate 终止调试" })
+vim.keymap.set("n", "<leader>dT", function() dap.restart() end, { desc = "DAP: restart 重启调试会话" })
+vim.keymap.set("n", "<leader>dR", function() dap.run_last() end, { desc = "DAP: run last 重新执行上次调试配置" })
+
+-- 断点
+vim.keymap.set("n", "<leader>db", function() dap.toggle_breakpoint() end, { desc = "DAP: toggle breakpoint 切换断点" })
+vim.keymap.set("n", "<leader>dB", function() dap.set_breakpoint(vim.fn.input("Breakpoint condition: ")) end, { desc = "DAP: conditional breakpoint 条件断点" })
+vim.keymap.set("n", "<leader>dl", function() dap.set_breakpoint(nil, nil, vim.fn.input("Log point message: ")) end, { desc = "DAP: log point 日志断点(不暂停)" })
+
+-- REPL / Watch / DAP‑UI
+vim.keymap.set("n", "<leader>dr", function() dap.repl.open() end, { desc = "DAP: open repl 打开调试控制台" })
+vim.keymap.set("n", "<leader>dw", function() dapui.add_watch(vim.fn.input("Watch expression: ")) end, { desc = "DAP: add watch 添加观察表达式" })
+vim.keymap.set("n", "<leader>dW", function() dapui.clear_watches() end, { desc = "DAP: clear watches 清空所有观察点" })
+vim.keymap.set("n", "<leader>du", function() dapui.toggle() end, { desc = "DAP: toggle dap‑ui 开关dap‑ui面板" })
