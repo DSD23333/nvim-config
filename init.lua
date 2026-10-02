@@ -20,3 +20,5 @@ require("plugins.toggleterm")
 require("plugins.ibl")
 
 require("plugins.dap")
+require("plugins.todo-comments")
+

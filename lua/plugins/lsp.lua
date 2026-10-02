@@ -45,6 +45,7 @@ vim.lsp.config("clangd", {
     "--completion-style=detailed",
     "--function-arg-placeholders",
     "--fallback-style=llvm",
+    "--header-insertion=never",
   },
   capabilities = capabilities,
   init_options = {
