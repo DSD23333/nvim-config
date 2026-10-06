@@ -46,6 +46,8 @@ vim.lsp.config("clangd", {
     "--function-arg-placeholders",
     "--fallback-style=llvm",
     "--header-insertion=never",
+    "-j=8",                       -- 限制索引线程数（根据你的 CPU 核心数调整，避免卡死）
+    "--pch-storage=memory",       -- 预编译头文件存在内存中，提升响应速度
   },
   capabilities = capabilities,
   init_options = {
