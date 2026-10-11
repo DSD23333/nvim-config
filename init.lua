@@ -21,4 +21,6 @@ require("plugins.ibl")
 
 require("plugins.dap")
 require("plugins.todo-comments")
+require("plugins.diffview")
 
+vim.lsp.set_log_level("WARN")

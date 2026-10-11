@@ -35,6 +35,13 @@ if ok then
   capabilities = cmp_nvim_lsp.default_capabilities()
 end
 
+
+
+
+
+
+
+
 -- ========== 3. 配置 clangd ==========
 vim.lsp.config("clangd", {
   cmd = {
@@ -56,8 +63,85 @@ vim.lsp.config("clangd", {
   },
 })
 
--- ========== 4. 启用 clangd ==========
 vim.lsp.enable("clangd")
+
+
+
+
+
+
+
+-- ========== 配置 slang-server ==========
+vim.lsp.config("slang_server", {
+    cmd = {
+        "/home/dsd/software/slang-server/slang-server",
+    },
+
+    capabilities = capabilities,
+})
+
+vim.lsp.enable("slang_server")
+
+
+
+
+
+
+
+
+-- HTML / CSS / Emmet
+
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+
+-- 让 LSP 支持 LuaSnip 等提供的 snippet 补全
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+
+-- HTML
+vim.lsp.config("html", {
+    capabilities = capabilities,
+})
+
+-- CSS
+vim.lsp.config("cssls", {
+    capabilities = capabilities,
+})
+
+-- Emmet
+vim.lsp.config("emmet_language_server", {
+    capabilities = capabilities,
+})
+
+-- 只启用 HTML、CSS 相关服务
+vim.lsp.enable({
+    "html",
+    "cssls",
+    "emmet_language_server",
+})
+
+
+
+
+-- Rust LSP
+vim.lsp.config('rust_analyzer', {
+    settings = {
+        ['rust-analyzer'] = {
+            check = {
+                command = 'clippy',
+            },
+            cargo = {
+                allFeatures = true,
+            },
+            procMacro = {
+                enable = true,
+            },
+        },
+    },
+})
+
+vim.lsp.enable('rust_analyzer')
+
+
+
 
 -- ========== 5. LSP 按键绑定 ==========
 vim.api.nvim_create_autocmd("LspAttach", {
