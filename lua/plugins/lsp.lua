@@ -82,7 +82,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     map("n", "gD", vim.lsp.buf.declaration, "跳转到声明")
     map("n", "gd", vim.lsp.buf.definition, "跳转到定义")
-    map("n", "K", vim.lsp.buf.hover, "显示悬浮文档")
+    map("n", "d", vim.lsp.buf.hover, "显示悬浮文档")
     map("n", "gi", vim.lsp.buf.implementation, "跳转到实现")
     map("n", "gr", vim.lsp.buf.references, "查找引用")
     map("n", "<leader>rn", vim.lsp.buf.rename, "重命名符号")
