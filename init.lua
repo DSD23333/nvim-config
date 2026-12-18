@@ -35,6 +35,7 @@ require("plugins.todo-comments")
 
 -- 补全必须先于 LSP 加载，LSP 才能取得 cmp_nvim_lsp 的扩展能力。
 require("plugins.cmp")
+require("plugins.autopairs")
 require("plugins.lsp")
 
 vim.lsp.log.set_level(vim.log.levels.WARN)
