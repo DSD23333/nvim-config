@@ -23,6 +23,9 @@ vim.cmd("packloadall")
 require("core.options")
 require("core.keymaps")
 
+-- 主题
+require("plugins.tokyonight")
+
 -- 界面与通用功能
 require("plugins.bufferline")
 require("plugins.gitsigns")
