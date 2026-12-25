@@ -40,5 +40,6 @@ require("plugins.todo-comments")
 require("plugins.cmp")
 require("plugins.autopairs")
 require("plugins.lsp")
+require("plugins.metals")
 
 vim.lsp.log.set_level(vim.log.levels.WARN)
