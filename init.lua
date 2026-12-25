@@ -11,6 +11,9 @@ end
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+-- 禁用文件类型推荐缩进风格(scala)
+vim.g.filetype_recommended_style = 0
+
 -- 使用 nvim-tree 替代 netrw。
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
